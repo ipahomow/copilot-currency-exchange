@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: currency-exchange
+  datasource:
+    url: jdbc:postgresql://localhost:5432/currency_exchange
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+logging:
+  level:
+    com.godeltech.currency: DEBUG
+    org.hibernate.SQL: DEBUG
+
+exchange:
+  rates:
+    update:
+      cron: "0 0 * * * *"  # Every hour at minute 0
+      enabled: true
